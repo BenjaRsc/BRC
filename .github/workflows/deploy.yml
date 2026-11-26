@@ -1,8 +1,9 @@
-name: Deploy 
+name: Deploy
 
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,7 +28,10 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Fix permissions
+        run: chmod +x node_modules/.bin/*
 
       - name: Build
         run: npm run build
