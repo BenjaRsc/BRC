@@ -66,14 +66,14 @@ export default function Pantalla() {
         {CARTAS[seleccion].titulo}
       </h1>
 
-      <div className='fila' style={{translate: 450 + (-300 * seleccion)}}>
+      <div className='fila' style={{translate: -(window.innerWidth * .268) * seleccion}}>
         {
           CARTAS.map((carta, indice) =>
             <>
             <button tabIndex={-1} className={(seleccion === indice ? 'seleccionado' : 'carta')} onClick={() => Mover(indice)} onKeyDown={(event) => {event.preventDefault();}}>
               <p>{carta.titulo}</p>
               <button className="" onClick={() => colocarVista(indice)}>
-                <i class="hn hn-angle-up-solid"></i>
+                <i className="hn hn-angle-up-solid"></i>
               </button>
             </button>
             </>
@@ -85,7 +85,7 @@ export default function Pantalla() {
         <div className="">
           <div className="detalle detalle-contenido">
             <button onClick={() => colocarVista(seleccion)}>
-              <i class="fa-solid fa-xmark"></i>
+              <i className="fa-solid fa-xmark"></i>
             </button>
             <Componente key={seleccion}/>
           </div>
@@ -93,11 +93,11 @@ export default function Pantalla() {
       )}
 
         <button onClick={() => MoverIzquierda()}>
-            <i class="hn hn-angle-left-solid"></i>
+            <i className="hn hn-angle-left-solid"></i>
         </button>
 
         <button onClick={() => MoverDerecha()}>
-            <i class="hn hn-angle-right-solid"></i>
+            <i className="hn hn-angle-right-solid"></i>
         </button>
 
     </div>

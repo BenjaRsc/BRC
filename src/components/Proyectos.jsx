@@ -11,14 +11,11 @@ export default function Proyectos() {
           </div>
 
           <div className="">
-            <h2>GitK</h2>
+            <h2>Monumentos</h2>
 
           </div>
 
         </div>
-
-
-
 
     </div>
   )
